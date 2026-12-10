@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Openings | Chess Master Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="openings">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark">♞</span> Chess Master Hub</a>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a class="active" href="openings.html">Openings</a></li><li><a href="players.html">Players</a></li><li><a href="learn.html">Learn</a></li><li><a href="quiz.html">Quiz</a></li></ul>
+      <div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch theme">☾</button></div>
+    </nav>
+  </header>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow">Opening library</p>
+        <h1>Common chess openings</h1>
+        <p>An opening is the first stage of a chess game. Choose a system that matches your preferred style and learn its plans—not just its moves.</p>
+        <div class="search-box">
+          <label for="openingSearch" style="display:block;font-weight:850;margin-bottom:7px">Search openings</label>
+          <input id="openingSearch" type="search" placeholder="Try “Sicilian” or “Italian”">
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="table-wrap">
+          <table id="openingTable">
+            <caption style="text-align:left;padding:16px;font-weight:850">Major chess openings and first moves</caption>
+            <thead><tr><th>Opening</th><th>Moves</th><th>Side</th><th>Style</th></tr></thead>
+            <tbody>
+              <tr><td>Italian Game</td><td>1.e4 e5 2.Nf3 Nc6 3.Bc4</td><td>White</td><td>Attacking</td></tr>
+              <tr><td>Ruy Lopez</td><td>1.e4 e5 2.Nf3 Nc6 3.Bb5</td><td>White</td><td>Classical</td></tr>
+              <tr><td>Sicilian Defense</td><td>1.e4 c5</td><td>Black</td><td>Dynamic</td></tr>
+              <tr><td>Queen's Gambit</td><td>1.d4 d5 2.c4</td><td>White</td><td>Positional</td></tr>
+              <tr><td>French Defense</td><td>1.e4 e6</td><td>Black</td><td>Solid</td></tr>
+              <tr><td>Caro-Kann Defense</td><td>1.e4 c6</td><td>Black</td><td>Resilient</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="opening-grid" style="margin-top:34px">
+          <article class="opening-card"><img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?auto=format&fit=crop&w=600&q=80" alt="Chess pieces for the Italian Game"><div class="opening-card-body"><span class="tag">C50–C54</span><h3>Italian Game</h3><p>White develops naturally and targets f7. In the main lines, central tension and piece activity create chances for both sides.</p></div></article>
+          <article class="opening-card"><img src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=600&q=80" alt="Chess board for the Sicilian Defense"><div class="opening-card-body"><span class="tag">B20–B99</span><h3>Sicilian Defense</h3><p>Black answers 1.e4 with 1...c5, creating an unbalanced fight for the center and chances for counterplay on the queenside.</p></div></article>
+          <article class="opening-card"><img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=600&q=80" alt="Chess set for the Queen's Gambit"><div class="opening-card-body"><span class="tag">D30–D69</span><h3>Queen's Gambit</h3><p>After 1.d4 d5 2.c4, White offers or challenges the c-pawn while aiming to control the center and restrict Black's pieces.</p></div></article>
+          <article class="opening-card"><img src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?auto=format&fit=crop&w=600&q=80" alt="Chess clock for tournament openings"><div class="opening-card-body"><span class="tag">C60–C99</span><h3>Ruy Lopez</h3><p>White develops the bishop to b5 and applies pressure to Black's knight on c6, supporting plans to control the center.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="credits"><div class="container">Sources: <a href="https://lichess.org/opening" target="_blank" rel="noopener">Lichess Opening Explorer</a>, <a href="https://www.chess.com/openings" target="_blank" rel="noopener">Chess.com Openings</a>, <a href="https://www.chessprogramming.org/Opening_Book" target="_blank" rel="noopener">Chess Programming Wiki</a>.</div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom">© 2026 Chess Master Hub · Educational school project</div></div></footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
