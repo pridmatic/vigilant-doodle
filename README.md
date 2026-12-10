@@ -8,13 +8,13 @@
 
 **Website name:** Chess Master Hub
 
-**Color scheme:** Charcoal black, warm white, chessboard gold, and forest green.
+**Color scheme:** Charcoal, warm white, chessboard green, and muted gold, with a saved light-theme option.
 
-**Typography:** Georgia for headings and a modern sans-serif system font for body text.
+**Typography:** Playfair Display for display headings, DM Sans for interface text, and DM Mono for notation.
 
-**Content plan:** A home overview, searchable opening guide, player profiles, practical strategy lessons, and a scored quiz.
+**Content plan:** A study-focused homepage, interactive opening studio, player profiles, practical strategy lessons, and a scored quiz.
 
-**Features:** Responsive navigation, localStorage dark mode, jQuery FAQ accordion, jQuery opening search, smooth scrolling, welcome popup, image slideshow, and interactive quiz.
+**Features:** Responsive navigation, saved theme, searchable and filterable opening library, move-by-move board, favorites and progress tracking, flashcards, opening quiz, FEN import/copy, PGN download, JSON study-line import/export, and learning-principle illustrations. Shared interactions use native browser APIs; no JavaScript libraries are required.
 
 **Sources:** Chess.com, FIDE, Chess24, ChessBase, Britannica, and Wikimedia Commons.
 
@@ -23,14 +23,15 @@
 ```text
 Chess Master Hub
 ├── index.html
-│   ├── Introduction
-│   ├── Featured openings
-│   ├── Benefits
-│   └── Image slideshow
+│   ├── Study-focused hero
+│   ├── Featured opening systems
+│   └── Learning principles
 ├── openings.html
-│   ├── Opening search
-│   ├── Opening table
-│   └── Opening descriptions
+│   ├── Twelve-opening explorer with filters
+│   ├── Interactive board and model lines
+│   ├── FEN / PGN / JSON study tools
+│   ├── Flashcards and quick quiz
+│   └── Popularity charts and opening principles
 ├── players.html
 │   ├── Magnus Carlsen
 │   ├── Garry Kasparov
@@ -42,25 +43,33 @@ Chess Master Hub
 │   └── FAQ accordion
 └── quiz.html
     └── Ten-question scored quiz
+css/
+└── study.css       Responsive homepage and opening-studio design
+js/
+├── script.js       Shared navigation, theme, FAQ, and page behavior
+└── openings.js     Opening data and study-studio interactions
 ```
 
-## Homepage Wireframe
+## Run Locally
+
+Open `index.html` in a browser. Fonts and the homepage photograph are loaded from external providers; the opening data, board, and study controls run locally.
+
+## Homepage Structure
 
 ```text
 +-------------------------------------------------------+
 | Logo                         Navigation | Theme       |
 +-------------------------------------------------------+
-| HERO TEXT                         | Chessboard Image |
-| Welcome heading                    |                  |
-| Introduction                      | Call-to-action   |
+| HERO / LEARNING PROMISE           | Chess photograph |
+| Opening pathways                  |                  |
 +-------------------------------------------------------+
-| Featured Opening Cards (3)                            |
+| Featured opening systems                              |
 +-------------------------------------------------------+
-| Benefits of Chess (4-column feature area)             |
+| Study method / chessboard illustration                |
 +-------------------------------------------------------+
-| Slideshow                                             |
+| Four opening principles                               |
 +-------------------------------------------------------+
-| CTA Banner                                            |
+| Quiz call-to-action                                    |
 +-------------------------------------------------------+
 | Footer / Credits / External Links                     |
 +-------------------------------------------------------+
@@ -85,8 +94,9 @@ Chess Master Hub
 | Dark mode reset | Theme changed briefly, then returned to light | Script did not load saved value | Read `localStorage` before rendering theme | Refresh remains in saved mode |
 | Quiz answer counted twice | Score could increase beyond one point per question | Button remained enabled after selection | Disable answer buttons after selection | Score advances only once |
 | Mobile menu overlap | Links covered the hero | Navigation did not become a column | Added a breakpoint for `<button>` menu | Links fit on small screens |
-| FAQ stayed open | Accordion clicked but answer did not animate | jQuery loaded after custom script | Put jQuery CDN before `script.js` | Smooth slide animation works |
-| Search showed every opening | Typing uppercase text found no matches | Search did not normalize text | Convert query and name to lowercase | Search matches upper/lowercase |
+| FAQ stayed open | Multiple answers remained expanded | Accordion did not close the previous item | Close open items when another question is selected | Only one answer stays open |
+| Search showed every opening | Typing uppercase text found no matches | Search did not normalize text | Normalize query and opening text | Search matches upper/lowercase |
+| Imported FEN disappeared | Flipping the board reset the position | Flip action reset the move pointer | Re-render the imported position directly | Imported board remains visible |
 
 ## Suggested Commit Messages
 

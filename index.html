@@ -3,150 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn chess strategy, openings, famous players, and test your knowledge at Chess Master Hub.">
-  <title>Chess Master Hub | Home</title>
+  <meta name="description" content="A practical chess learning studio for students. Explore openings, understand strategy, and build confidence one move at a time.">
+  <title>Chess Master Hub | Learn the game, one move at a time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/study.css">
 </head>
-<body data-page="home">
-  <!-- Primary navigation -->
+<body class="home-page dark" data-page="home">
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="index.html"><span class="brand-mark">♞</span> Chess Master Hub</a>
-      <button class="menu-toggle" type="button" aria-label="Toggle menu">☰</button>
-      <ul class="nav-links">
-        <li><a class="active" href="index.html">Home</a></li>
-        <li><a href="openings.html">Openings</a></li>
-        <li><a href="players.html">Players</a></li>
-        <li><a href="learn.html">Learn</a></li>
-        <li><a href="quiz.html">Quiz</a></li>
-      </ul>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♞</span> Chess Master Hub</a>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links"><li><a class="active" href="index.html" aria-current="page">Home</a></li><li><a href="openings.html">Openings</a></li><li><a href="players.html">Players</a></li><li><a href="learn.html">Learn</a></li><li><a href="quiz.html">Quiz</a></li></ul>
       <div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch theme">☾</button></div>
     </nav>
   </header>
 
   <main>
-    <!-- Hero section -->
-    <section class="hero container">
-      <div>
-        <p class="eyebrow">Think ahead</p>
-        <h1>Master the <span>beautiful game.</span></h1>
-        <p class="lead">Chess combines creativity, logic, planning, and patience. Start with the fundamentals and build a stronger understanding move by move.</p>
-        <div class="button-row">
-          <a class="button" href="learn.html">Start learning</a>
-          <a class="button secondary" href="quiz.html">Take the quiz</a>
-        </div>
-      </div>
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=900&q=85" alt="Chess pieces on a wooden chessboard">
+    <section class="home-hero">
+      <div class="container home-hero-grid">
+        <div class="home-hero-copy"><p class="eyebrow">Chess, clearly explained</p><h1>Play with a plan.<br><em>Think with purpose.</em></h1><p class="home-lead">A practical learning studio for curious players. Study the opening ideas, understand why they work, and carry that confidence into your next game.</p><div class="button-row"><a class="button" href="openings.html">Explore openings <span aria-hidden="true">↗</span></a><a class="home-text-link" href="learn.html">Build your fundamentals</a></div><div class="hero-proof"><span class="proof-piece" aria-hidden="true">♘</span><span>12 opening systems</span><i></i><span>Made for learners</span></div></div>
+        <div class="home-hero-visual"><img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=1200&q=85" alt="Chess pieces arranged for a game on a wooden board"><div class="visual-caption"><span>YOUR NEXT MOVE</span><strong>Start with the center.</strong></div><div class="image-index">STUDY 01 <i></i> OPENINGS</div></div>
       </div>
     </section>
 
-    <!-- Introduction -->
-    <section class="section alt" id="about">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">The fundamentals</p>
-          <h2>More than a board game</h2>
-          <p>Chess is played on an 8×8 board by two players. Each side begins with sixteen pieces, and the goal is to checkmate the opponent's king. Every position offers a new opportunity to calculate, plan, and create.</p>
+    <section class="home-stats" aria-label="Learning studio highlights"><div class="container home-stats-inner"><div><strong>12</strong><span>classic openings</span></div><div><strong>4</strong><span>core principles</span></div><div><strong>∞</strong><span>ways to improve</span></div><a href="openings.html#explorer">Open the study desk <span aria-hidden="true">↗</span></a></div></section>
+
+    <section class="section home-featured" id="featured">
+      <div class="container"><div class="section-heading home-section-heading"><div><p class="eyebrow">Find your style</p><h2>Three ways into the game.</h2></div><a href="openings.html" class="home-text-link">Browse all openings ↗</a></div>
+        <div class="home-opening-grid">
+          <a class="home-opening-card" href="openings.html#explorer"><span class="opening-card-number">01</span><div class="opening-card-board board-open" aria-hidden="true"><span>e4</span><span>e5</span><span>Nf3</span></div><div class="home-opening-copy"><span>OPEN GAME · WHITE</span><h3>Italian Game</h3><p>Develop quickly and aim for the center with clear, active piece play.</p><span class="card-arrow" aria-hidden="true">↗</span></div></a>
+          <a class="home-opening-card" href="openings.html#explorer"><span class="opening-card-number">02</span><div class="opening-card-board board-sicilian" aria-hidden="true"><span>e4</span><span>c5</span><span>Nf3</span></div><div class="home-opening-copy"><span>SEMI-OPEN · BLACK</span><h3>Sicilian Defense</h3><p>Create an unbalanced fight and challenge the center from the flank.</p><span class="card-arrow" aria-hidden="true">↗</span></div></a>
+          <a class="home-opening-card" href="openings.html#explorer"><span class="opening-card-number">03</span><div class="opening-card-board board-queens" aria-hidden="true"><span>d4</span><span>d5</span><span>c4</span></div><div class="home-opening-copy"><span>CLOSED GAME · WHITE</span><h3>Queen's Gambit</h3><p>Offer a flank pawn to challenge the center and build lasting pressure.</p><span class="card-arrow" aria-hidden="true">↗</span></div></a>
         </div>
       </div>
     </section>
 
-    <!-- Featured openings -->
-    <section class="section">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Featured openings</p>
-          <h2>Choose your first system</h2>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?auto=format&fit=crop&w=700&q=80" alt="Chessboard viewed from above">
-            <div class="card-body"><span class="tag">For White</span><h3>Italian Game</h3><p>Fast development and clear attacking ideas make this a perfect place to begin.</p></div>
-          </article>
-          <article class="card">
-            <img src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=700&q=80" alt="Chess pieces ready for play">
-            <div class="card-body"><span class="tag">For Black</span><h3>Sicilian Defense</h3><p>Fight for the center with an active, flexible, and highly dynamic defense.</p></div>
-          </article>
-          <article class="card">
-            <img src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?auto=format&fit=crop&w=700&q=80" alt="Chess tournament with clock">
-            <div class="card-body"><span class="tag">Positional</span><h3>Queen's Gambit</h3><p>Control the center and build lasting pressure with a classic system.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
+    <section class="home-method"><div class="container method-layout"><div><p class="eyebrow">A better way to study</p><h2>Learn the idea.<br><em>Remember the move.</em></h2><p>Memorizing a sequence only gets you so far. We pair each line with a simple plan, a position you can play through, and quick practice to help the ideas stick.</p><a class="button secondary" href="openings.html">Visit the opening studio</a></div><div class="method-board" aria-label="Example chess position"><div class="method-board-grid" aria-hidden="true"><span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♞</span><span>♜</span><span>♟</span><span>♟</span><span></span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span></span><span></span><span>♟</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>♙</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>♘</span><span></span><span></span><span></span><span></span><span></span><span></span><span>♙</span><span></span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♖</span><span>♘</span><span>♗</span><span>♕</span><span>♔</span><span>♗</span><span></span><span>♖</span></div><div class="method-caption"><strong>Position over memorization</strong><span>Play through every move · Review the plan · Test your recall</span></div></div></div></section>
 
-    <!-- Benefits -->
-    <section class="section alt">
-      <div class="container">
-        <div class="section-heading"><p class="eyebrow">Why play chess</p><h2>Train skills for life</h2></div>
-        <div class="benefits">
-          <article class="benefit"><strong>Critical thinking</strong><p>Evaluate choices and anticipate consequences.</p></article>
-          <article class="benefit"><strong>Pattern recognition</strong><p>Recognize common ideas across different positions.</p></article>
-          <article class="benefit"><strong>Patience</strong><p>Learn to pause, calculate, and choose deliberately.</p></article>
-          <article class="benefit"><strong>Sportsmanship</strong><p>Practice respect in victory and defeat.</p></article>
-        </div>
-      </div>
-    </section>
+    <section class="home-principles"><div class="container principles-layout"><div class="principles-intro"><p class="eyebrow">The foundation</p><h2>Every good opening follows a few good habits.</h2><a href="learn.html">Learn the fundamentals ↗</a></div><div class="principles-list"><article><span>01</span><div><h3>Control the center</h3><p>Central squares give your pieces room to move.</p></div><b aria-hidden="true">↗</b></article><article><span>02</span><div><h3>Develop your pieces</h3><p>Bring knights and bishops into the game early.</p></div><b aria-hidden="true">↗</b></article><article><span>03</span><div><h3>Protect your king</h3><p>Castle when it is safe and useful to do so.</p></div><b aria-hidden="true">↗</b></article><article><span>04</span><div><h3>Build a sound structure</h3><p>Every pawn move shapes the position ahead.</p></div><b aria-hidden="true">↗</b></article></div></div></section>
 
-    <!-- Slideshow -->
-    <section class="section">
-      <div class="container">
-        <div class="section-heading"><p class="eyebrow">Chess around the world</p><h2>Study. Compete. Improve.</h2></div>
-        <div class="slideshow" aria-label="Chess image slideshow">
-          <article class="slide active">
-            <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=1200&q=85" alt="Chess pieces on a board">
-            <div class="slide-caption"><h3>Every move tells a story</h3><p>Look for plans, threats, and opportunities.</p></div>
-          </article>
-          <article class="slide">
-            <img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?auto=format&fit=crop&w=1200&q=85" alt="Chess tournament board">
-            <div class="slide-caption"><h3>Learn from strong ideas</h3><p>Strong players master the basics first.</p></div>
-          </article>
-          <article class="slide">
-            <img src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=1200&q=85" alt="Chess pieces during a match">
-            <div class="slide-caption"><h3>Make your next move count</h3><p>Consistent practice produces lasting improvement.</p></div>
-          </article>
-          <div class="slide-controls">
-            <button class="slide-prev" type="button" aria-label="Previous slide">‹</button>
-            <button class="slide-next" type="button" aria-label="Next slide">›</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="container">
-      <section class="cta">
-        <div><p class="eyebrow" style="color:#edcc72">Ready to begin?</p><h2>Test your chess knowledge.</h2></div>
-        <a class="button" style="background:#d6b45b;color:#171a17;border-color:#d6b45b" href="quiz.html">Start quiz</a>
-      </section>
-    </div>
+    <section class="home-cta"><div class="container home-cta-inner"><div><p class="eyebrow">Ready for the board?</p><h2>Make your next move a good one.</h2></div><a class="button" href="quiz.html">Take the chess quiz <span aria-hidden="true">↗</span></a></div></section>
   </main>
 
-  <!-- Welcome popup -->
-  <div class="welcome-modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-    <div class="welcome-box">
-      <button class="welcome-close" type="button" aria-label="Close welcome window">×</button>
-      <p class="eyebrow">Welcome</p>
-      <h2 id="welcomeTitle">Your chess journey starts here</h2>
-      <p>Explore openings, study famous champions, learn practical strategy, and challenge yourself with the quiz.</p>
-      <button class="button" id="welcomeContinue" type="button">Explore the hub</button>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div><a class="brand" href="index.html"><span class="brand-mark" style="background:#d6b45b;color:#171a17">♞</span> Chess Master Hub</a><p>Learn the timeless game, one move at a time.</p></div>
-        <div><strong>Pages</strong><ul><li><a href="openings.html">Openings</a></li><li><a href="players.html">Players</a></li><li><a href="learn.html">Learn</a></li></ul></div>
-        <div><strong>Explore</strong><ul><li><a href="quiz.html">Quiz</a></li><li><a href="#about">About chess</a></li></ul></div>
-      </div>
-      <div class="credits">Sources: <a href="https://www.chess.com" target="_blank" rel="noopener">Chess.com</a>, <a href="https://lichess.org" target="_blank" rel="noopener">Lichess</a>, <a href="https://www.fide.com" target="_blank" rel="noopener">FIDE</a>, <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. © 2026 Chess Master Hub</div>
-      <div class="footer-bottom">Educational school project</div>
-    </div>
-  </footer>
-
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♞</span> Chess Master Hub</a><p>A practical chess learning studio for students.</p></div><div><strong>Study</strong><ul><li><a href="openings.html">Opening studio</a></li><li><a href="learn.html">Learning center</a></li></ul></div><div><strong>Explore</strong><ul><li><a href="players.html">Players</a></li><li><a href="quiz.html">Chess quiz</a></li></ul></div></div><div class="footer-bottom">© 2026 Chess Master Hub · Educational school project</div></div></footer>
   <script src="js/script.js"></script>
 </body>
 </html>

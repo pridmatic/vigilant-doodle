@@ -1,92 +1,94 @@
-// Shared navigation, theme, mobile menu, modal, slideshow, search, and FAQ behavior.
-$(function () {
-  const savedTheme = localStorage.getItem("chessTheme");
-  if (savedTheme === "dark") {
-    $("body").addClass("dark");
-  }
-  updateThemeButton();
+// Shared navigation, theme, modal, slideshow, search, and FAQ behavior.
+const savedTheme = localStorage.getItem("chessTheme");
+if (savedTheme === "dark") document.body.classList.add("dark");
+if (savedTheme === "light") document.body.classList.remove("dark");
+updateThemeButton();
 
-  $(".theme-toggle").on("click", function () {
-    $("body").toggleClass("dark");
-    localStorage.setItem("chessTheme", $("body").hasClass("dark") ? "dark" : "light");
+document.querySelectorAll(".theme-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("chessTheme", document.body.classList.contains("dark") ? "dark" : "light");
     updateThemeButton();
   });
+});
 
-  function updateThemeButton() {
-    const isDark = $("body").hasClass("dark");
-    $(".theme-toggle")
-      .attr("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode")
-      .text(isDark ? "☀" : "☾");
-  }
-
-  $(".menu-toggle").on("click", function () {
-    $(".nav-links").toggleClass("open");
+function updateThemeButton() {
+  const isDark = document.body.classList.contains("dark");
+  document.querySelectorAll(".theme-toggle").forEach((button) => {
+    button.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    button.textContent = isDark ? "☀" : "☾";
   });
+}
 
-  $(".nav-links a").on("click", function () {
-    $(".nav-links").removeClass("open");
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
+  navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }));
+}
 
-  // Smooth scrolling for internal links.
-  $('a[href^="#"]').on("click", function (event) {
-    const target = $($(this).attr("href"));
-    if (target.length) {
-      event.preventDefault();
-      $("html, body").animate({ scrollTop: target.offset().top - 90 }, 500);
-    }
-  });
-
-  // Welcome popup appears once per browser session on the home page.
-  if ($("body").data("page") === "home" && !sessionStorage.getItem("chessWelcomeSeen")) {
-    $("#welcomeModal").addClass("show");
-  }
-
-  $(".welcome-close, #welcomeContinue").on("click", function () {
-    $("#welcomeModal").removeClass("show");
-    sessionStorage.setItem("chessWelcomeSeen", "true");
-  });
-
-  // Image slideshow with previous, next, and automatic playback.
-  let slideIndex = 0;
-  const slides = $(".slide");
-
-  function showSlide(index) {
-    if (!slides.length) return;
-    slideIndex = (index + slides.length) % slides.length;
-    slides.removeClass("active").eq(slideIndex).addClass("active");
-  }
-
-  if (slides.length) {
-    showSlide(0);
-    $(".slide-next").on("click", () => showSlide(slideIndex + 1));
-    $(".slide-prev").on("click", () => showSlide(slideIndex - 1));
-    setInterval(() => showSlide(slideIndex + 1), 5000);
-  }
-
-  // FAQ accordion using jQuery.
-  $(".faq-question").on("click", function () {
-    const item = $(this).closest(".faq-item");
-    const answer = item.find(".faq-answer");
-
-    if (item.hasClass("open")) {
-      answer.slideUp(300);
-      item.removeClass("open");
-    } else {
-      $(".faq-item.open .faq-answer").slideUp(300);
-      $(".faq-item").removeClass("open");
-      answer.slideDown(300);
-      item.addClass("open");
-    }
-  });
-
-  // Dynamic opening search.
-  $("#openingSearch").on("keyup", function () {
-    const query = $(this).val().toLowerCase().trim();
-    $("#openingTable tbody tr").each(function () {
-      $(this).toggle($(this).text().toLowerCase().includes(query));
-    });
-    $(".opening-card").each(function () {
-      $(this).toggle($(this).text().toLowerCase().includes(query));
-    });
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
+
+const welcomeModal = document.getElementById("welcomeModal");
+if (document.body.dataset.page === "home" && welcomeModal && !sessionStorage.getItem("chessWelcomeSeen")) {
+  welcomeModal.classList.add("show");
+}
+document.querySelectorAll(".welcome-close, #welcomeContinue").forEach((button) => {
+  button.addEventListener("click", () => {
+    welcomeModal?.classList.remove("show");
+    sessionStorage.setItem("chessWelcomeSeen", "true");
+  });
+});
+
+const slides = [...document.querySelectorAll(".slide")];
+let slideIndex = 0;
+function showSlide(index) {
+  if (!slides.length) return;
+  slideIndex = (index + slides.length) % slides.length;
+  slides.forEach((slide, position) => slide.classList.toggle("active", position === slideIndex));
+}
+if (slides.length) {
+  showSlide(0);
+  document.querySelector(".slide-next")?.addEventListener("click", () => showSlide(slideIndex + 1));
+  document.querySelector(".slide-prev")?.addEventListener("click", () => showSlide(slideIndex - 1));
+  window.setInterval(() => showSlide(slideIndex + 1), 5000);
+}
+
+document.querySelectorAll(".faq-question").forEach((button) => {
+  button.setAttribute("aria-expanded", "false");
+  button.addEventListener("click", () => {
+    const item = button.closest(".faq-item");
+    const shouldOpen = !item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach((openItem) => {
+      openItem.classList.remove("open");
+      openItem.querySelector(".faq-question")?.setAttribute("aria-expanded", "false");
+    });
+    if (shouldOpen) {
+      item.classList.add("open");
+      button.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+const legacyOpeningSearch = document.getElementById("openingSearch");
+if (legacyOpeningSearch && document.getElementById("openingTable")) {
+  legacyOpeningSearch.addEventListener("input", () => {
+    const query = legacyOpeningSearch.value.toLowerCase().trim();
+    document.querySelectorAll("#openingTable tbody tr, .opening-card").forEach((item) => {
+      item.hidden = !item.textContent.toLowerCase().includes(query);
+    });
+  });
+}
