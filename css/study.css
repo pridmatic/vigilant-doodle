@@ -129,7 +129,7 @@ body.study-page .footer-bottom { border-color: #29312d; color: #9da69e; }
 .method-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 70px; }
 .method-layout h2 { margin: 0 0 20px; font-size: clamp(38px, 4.8vw, 58px); }
 .method-layout p:not(.eyebrow) { max-width: 440px; margin-bottom: 26px; color: #b0bbb1; }
-.method-board { max-width: 540px; margin-left: auto; }
+.method-board { width: 100%; max-width: 540px; margin-left: auto; }
 .method-board-grid { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border: 8px solid #d6d1bc; color: #f4f0dc; }
 .method-board-grid span { display: grid; place-items: center; aspect-ratio: 1; font-family: "DejaVu Sans", sans-serif; font-size: clamp(18px, 3.5vw, 38px); text-shadow: 0 2px 2px rgba(0, 0, 0, .55); }
 .method-board-grid span:nth-child(16n + 1), .method-board-grid span:nth-child(16n + 3), .method-board-grid span:nth-child(16n + 5), .method-board-grid span:nth-child(16n + 7), .method-board-grid span:nth-child(16n + 10), .method-board-grid span:nth-child(16n + 12), .method-board-grid span:nth-child(16n + 14), .method-board-grid span:nth-child(16n + 16) { background: #607758; }
