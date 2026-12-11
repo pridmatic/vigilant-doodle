@@ -44,6 +44,9 @@ function renderQuestion() {
         answerButtons[item.correct].classList.add("correct");
       }
 
+      const counter = document.getElementById("quizScoreCounter");
+      if (counter) counter.textContent = "Score: " + score;
+
       window.setTimeout(function () {
         currentQuestion++;
         if (currentQuestion < quizQuestions.length) {
@@ -80,6 +83,8 @@ function renderResults() {
 function restartQuiz() {
   currentQuestion = 0;
   score = 0;
+  const counter = document.getElementById("quizScoreCounter");
+  if (counter) counter.textContent = "Score: 0";
   renderQuestion();
 }
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and filter chess openings by style and learning level.">
+  <title>Opening Explorer | Chess Opening Academy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/study.css">
+</head>
+<body data-page="explorer">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♞</span> Chess Opening Academy</a>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="openings.html">Openings</a></li><li><a class="active" href="explorer.html" aria-current="page">Explorer</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch theme">☾</button></div>
+    </nav>
+  </header>
+
+  <main>
+    <header class="page-header"><div class="container">
+      <p class="eyebrow">Choose your style</p>
+      <h1>Opening Explorer</h1>
+      <p>Search the academy collection or filter openings by playing style.</p>
+    </div></header>
+
+    <section class="section"><div class="container">
+      <div class="explorer-tools" aria-label="Opening search and filters">
+        <label class="search-field"><span class="sr-only">Search openings</span><input id="explorerSearch" type="search" placeholder="Search an opening or idea..." autocomplete="off"></label>
+        <label for="explorerStyle">Style
+          <select id="explorerStyle">
+            <option value="all">All styles</option>
+            <option value="aggressive">Aggressive</option>
+            <option value="positional">Positional</option>
+            <option value="defensive">Defensive</option>
+            <option value="beginner">Beginner Friendly</option>
+          </select>
+        </label>
+      </div>
+      <div class="explorer-toolbar"><strong id="explorerCount">5 openings found</strong><button class="button secondary" id="openTipModal" type="button">Opening tip</button></div>
+
+      <div class="explorer-grid">
+        <article class="card explorer-card style-aggressive style-beginner" data-name="Italian Game"><img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=900&q=80" alt="Chess pieces for the Italian Game"><div class="card-body"><span class="tag">Aggressive · Beginner</span><h3>Italian Game</h3><p><strong>Moves:</strong> 1.e4 e5 2.Nf3 Nc6 3.Bc4</p><button class="explanation-toggle" type="button" data-target="#italianExplanation">Show explanation</button><p class="opening-explanation" id="italianExplanation">Develop quickly and connect tactical plans around the center and kingside.</p></div></article>
+
+        <article class="card explorer-card style-positional style-beginner" data-name="Ruy Lopez"><img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=900&q=80" alt="Chessboard for the Ruy Lopez"><div class="card-body"><span class="tag">Positional · Beginner</span><h3>Ruy Lopez</h3><p><strong>Moves:</strong> 1.e4 e5 2.Nf3 Nc6 3.Bb5</p><button class="explanation-toggle" type="button" data-target="#lopezExplanation">Show explanation</button><p class="opening-explanation" id="lopezExplanation">Pressure Black's e5-pawn while creating a long-term battle over the center.</p></div></article>
+
+        <article class="card explorer-card style-positional" data-name="Queens Gambit"><img src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=900&q=80" alt="Chess pieces for the Queens Gambit"><div class="card-body"><span class="tag">Positional</span><h3>Queen's Gambit</h3><p><strong>Moves:</strong> 1.d4 d5 2.c4</p><button class="explanation-toggle" type="button" data-target="#gambitExplanation">Show explanation</button><p class="opening-explanation" id="gambitExplanation">Offer a flank pawn to gain central influence and active piece development.</p></div></article>
+
+        <article class="card explorer-card style-aggressive style-defensive" data-name="Sicilian Defense"><img src="https://images.unsplash.com/photo-1598482048456-5162e7c1c40f?auto=format&fit=crop&w=900&q=80" alt="Chessboard for the Sicilian Defense"><div class="card-body"><span class="tag">Aggressive · Defensive</span><h3>Sicilian Defense</h3><p><strong>Moves:</strong> 1.e4 c5</p><button class="explanation-toggle" type="button" data-target="#sicilianExplanation">Show explanation</button><p class="opening-explanation" id="sicilianExplanation">Fight for the center from the c-file and create an asymmetrical, dynamic position.</p></div></article>
+
+        <article class="card explorer-card style-defensive style-positional" data-name="Kings Indian Defense"><img src="https://images.unsplash.com/photo-1611195974226-a6a9be9ddba8?auto=format&fit=crop&w=900&q=80" alt="Chessboard for the Kings Indian Defense"><div class="card-body"><span class="tag">Defensive · Positional</span><h3>King's Indian Defense</h3><p><strong>Moves:</strong> 1.d4 Nf6 2.c4 g6</p><button class="explanation-toggle" type="button" data-target="#kidExplanation">Show explanation</button><p class="opening-explanation" id="kidExplanation">Allow White central space, then counterattack with pawns and kingside pieces.</p></div></article>
+      </div>
+
+      <aside class="recommendation-panel"><div><p class="eyebrow">Opening recommendation tool</p><h2>What is your style?</h2></div><form id="recommendationForm"><label><input type="radio" name="style" value="Italian Game" checked> I like active attacks</label><label><input type="radio" name="style" value="Ruy Lopez"> I prefer strategic plans</label><label><input type="radio" name="style" value="Sicilian Defense"> I want a sharp fight</label><label><input type="radio" name="style" value="King's Indian Defense"> I like counterattacks</label><button class="button" type="submit">Recommend an opening</button></form><p id="recommendationResult" role="status" aria-live="polite"></p></aside>
+    </div></section>
+
+    <div class="welcome-modal" id="tipModal" role="dialog" aria-modal="true" aria-labelledby="tipTitle"><div class="welcome-box"><button class="welcome-close" id="closeTipModal" type="button" aria-label="Close tip">×</button><p class="eyebrow">Quick tip</p><h2 id="tipTitle">Develop, don't move twice</h2><p>In the opening, develop a new piece on each useful move rather than moving the same piece repeatedly.</p><button class="button" id="tipContinue" type="button">Got it</button></div></div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♞</span> Chess Opening Academy</a><p>Learn the opening, understand the idea.</p></div><div><strong>Explore</strong><ul><li><a href="openings.html">Openings</a></li><li><a href="explorer.html">Explorer</a></li></ul></div><div><strong>Learn</strong><ul><li><a href="quiz.html">Quiz</a></li><li><a href="about.html">About</a></li></ul></div></div><div class="footer-bottom">© 2026 Chess Opening Academy · Educational project</div></div></footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/jquery.js"></script>
+  <script>
+    document.getElementById("recommendationForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const choice = new FormData(event.currentTarget).get("style");
+      document.getElementById("recommendationResult").textContent = "Recommended opening: " + choice + ".";
+    });
+    const modal = document.getElementById("tipModal");
+    document.getElementById("openTipModal").addEventListener("click", () => modal.classList.add("show"));
+    ["closeTipModal", "tipContinue"].forEach(id => document.getElementById(id).addEventListener("click", () => modal.classList.remove("show")));
+  </script>
+</body>
+</html>

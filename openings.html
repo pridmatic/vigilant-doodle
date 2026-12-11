@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Explore twelve classic chess openings, play through their moves, and practice the ideas behind each one.">
-  <title>Opening Studio | Chess Master Hub</title>
+  <title>Opening Database | Chess Opening Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -14,9 +14,9 @@
 <body class="study-page dark" data-page="openings">
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♞</span> Chess Master Hub</a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♞</span> Chess Opening Academy</a>
       <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
-      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a class="active" href="openings.html" aria-current="page">Opening studio</a></li><li><a href="players.html">Players</a></li><li><a href="learn.html">Learn</a></li><li><a href="quiz.html">Quiz</a></li></ul>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a class="active" href="openings.html" aria-current="page">Openings</a></li><li><a href="explorer.html">Explorer</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="about.html">About</a></li></ul>
       <div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch theme">☾</button></div>
     </nav>
   </header>
@@ -36,6 +36,21 @@
         <div class="overview-note"><span class="live-dot"></span><span>Your study progress is saved on this device.</span></div>
       </div>
     </section>
+
+    <!-- Opening database: detailed profiles, comparison table, and lists. -->
+    <section class="section opening-database" id="openingDatabase"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Opening database</p><h2>Five classic ways to begin.</h2><p>Compare the most important plans, move orders, and strategic priorities.</p></div>
+      <div class="opening-grid">
+        <article class="opening-card"><img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=900&q=80" alt="Chess board representing the Italian Game"><div class="opening-card-body"><span class="tag">Open · Beginner</span><h3>Italian Game</h3><p><strong>Moves:</strong> 1.e4 e5 2.Nf3 Nc6 3.Bc4</p><ul><li>Develop quickly</li><li>Target f7</li><li>Castle early</li></ul><button class="explanation-toggle" type="button" data-target="#italianDetail">Show explanation</button><p class="opening-explanation" id="italianDetail">The bishops aim toward open squares while White prepares a central pawn break.</p></div></article>
+        <article class="opening-card"><img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=900&q=80" alt="Chess pieces representing the Ruy Lopez"><div class="opening-card-body"><span class="tag">Open · Beginner</span><h3>Ruy Lopez</h3><p><strong>Moves:</strong> 1.e4 e5 2.Nf3 Nc6 3.Bb5</p><ol><li>Develop the bishop</li><li>Pressure the knight</li><li>Build a lasting plan</li></ol><button class="explanation-toggle" type="button" data-target="#lopezDetail">Show explanation</button><p class="opening-explanation" id="lopezDetail">White uses a flexible, strategic position and can prepare d2-d4 over several moves.</p></div></article>
+        <article class="opening-card"><img src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=900&q=80" alt="Chess board representing the Queens Gambit"><div class="opening-card-body"><span class="tag">Closed · Positional</span><h3>Queen's Gambit</h3><p><strong>Moves:</strong> 1.d4 d5 2.c4</p><ul><li>Challenge d5</li><li>Control c- and d-files</li><li>Develop naturally</li></ul><button class="explanation-toggle" type="button" data-target="#gambitDetail">Show explanation</button><p class="opening-explanation" id="gambitDetail">The c-pawn challenges Black's central pawn and can be offered temporarily.</p></div></article>
+        <article class="opening-card"><img src="https://images.unsplash.com/photo-1598482048456-5162e7c1c40f?auto=format&fit=crop&w=900&q=80" alt="Chess pieces representing the Sicilian Defense"><div class="opening-card-body"><span class="tag">Semi-open · Advanced</span><h3>Sicilian Defense</h3><p><strong>Moves:</strong> 1.e4 c5</p><ol><li>Fight for d4</li><li>Accept an asymmetric position</li><li>Create queenside pressure</li></ol><button class="explanation-toggle" type="button" data-target="#sicilianDetail">Show explanation</button><p class="opening-explanation" id="sicilianDetail">Black avoids symmetry and seeks active counterplay, especially in the sharp Open Sicilian.</p></div></article>
+        <article class="opening-card"><img src="https://images.unsplash.com/photo-1611195974226-a6a9be9ddba8?auto=format&fit=crop&w=900&q=80" alt="Chess board representing the Kings Indian Defense"><div class="opening-card-body"><span class="tag">Indian · Advanced</span><h3>King's Indian Defense</h3><p><strong>Moves:</strong> 1.d4 Nf6 2.c4 g6</p><ul><li>Fianchetto the bishop</li><li>Allow central space</li><li>Counterattack with pawns</li></ul><button class="explanation-toggle" type="button" data-target="#kidDetail">Show explanation</button><p class="opening-explanation" id="kidDetail">Black prepares ...e5 or ...c5 and attacks on the side that fits the resulting structure.</p></div></article>
+        <article class="opening-card recommendation-card"><div class="opening-card-body"><span class="tag">Quick guide</span><h3>Which style fits you?</h3><ol><li>Choose tactical or strategic play.</li><li>Consider how much theory you want.</li><li>Try the Explorer to compare filters.</li></ol><a class="button" href="explorer.html">Open the Explorer</a></div></article>
+      </div>
+
+      <div class="table-wrap"><table><caption>Comparison of the five featured chess openings</caption><thead><tr><th>Opening</th><th>Side</th><th>Style</th><th>Starting moves</th><th>Difficulty</th></tr></thead><tbody><tr><td>Italian Game</td><td>White</td><td>Aggressive</td><td>1.e4 e5 2.Nf3 Nc6 3.Bc4</td><td>Beginner</td></tr><tr><td>Ruy Lopez</td><td>White</td><td>Positional</td><td>1.e4 e5 2.Nf3 Nc6 3.Bb5</td><td>Beginner</td></tr><tr><td>Queen's Gambit</td><td>White</td><td>Positional</td><td>1.d4 d5 2.c4</td><td>Intermediate</td></tr><tr><td>Sicilian Defense</td><td>Black</td><td>Defensive/Aggressive</td><td>1.e4 c5</td><td>Advanced</td></tr><tr><td>King's Indian Defense</td><td>Black</td><td>Defensive</td><td>1.d4 Nf6 2.c4 g6</td><td>Advanced</td></tr></tbody></table></div>
+    </div></section>
 
     <section class="section explorer-section" id="explorer">
       <div class="container">
@@ -109,8 +124,10 @@
     <section class="credits"><div class="container">Opening ideas: <a href="https://lichess.org/opening" target="_blank" rel="noopener">Lichess Opening Explorer</a>. Win-rate bars are illustrative educational estimates, not live performance data.</div></section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♞</span> Chess Master Hub</a><p>Learn the timeless game, one move at a time.</p></div><div><strong>Study</strong><ul><li><a href="#explorer">Opening explorer</a></li><li><a href="learn.html">Learning center</a></li></ul></div><div><strong>Play</strong><ul><li><a href="#flashcard">Flashcards</a></li><li><a href="quiz.html">Chess quiz</a></li></ul></div></div><div class="footer-bottom">© 2026 Chess Master Hub · Educational school project</div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">♞</span> Chess Opening Academy</a><p>Learn the timeless game, one move at a time.</p></div><div><strong>Study</strong><ul><li><a href="#explorer">Opening explorer</a></li><li><a href="learn.html">Learning center</a></li></ul></div><div><strong>Play</strong><ul><li><a href="#flashcard">Flashcards</a></li><li><a href="quiz.html">Chess quiz</a></li></ul></div></div><div class="footer-bottom">© 2026 Chess Opening Academy · Educational project</div></div></footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/jquery.js"></script>
   <script src="js/openings.js"></script>
 </body>
 </html>
